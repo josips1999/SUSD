@@ -1,0 +1,49 @@
+
+
+def generiraj_raspored(timovi) :
+    if len(timovi) % 2 == 1:
+        timovi = timovi + [None]  # Dodajemo "None" kao dummy tim ako je broj timova neparan
+
+    broj_timova = len(timovi)
+    broj_rundi = broj_timova - 1
+
+    broj_utakmica_po_rundi = broj_timova // 2
+    raspored = []
+    for kolo in range(broj_rundi):
+        utakmice = []
+        for i in range(broj_utakmica_po_rundi):
+            tim1= timovi[i]
+            tim2= timovi[broj_timova-1-i]
+            if tim1 is not None and tim2 is not None:
+                utakmice.append((tim1, tim2))
+        raspored.append(utakmice)
+        ostali_timovi = timovi[1:]
+        ostali_timovi = ostali_timovi[-1:] + ostali_timovi[:-1]  # Rotiramo timove
+        timovi = [timovi[0]] + ostali_timovi  # Prvi tim ostaje na mjestu, ostali se rotiraju
+        
+    return raspored     
+            
+
+
+        
+print( generiraj_raspored(['A','B','C','D']) ) # Ispis rasporeda
+
+def izracunaj_tablicu(utakmice):
+    for tim1,tim2,golovi1,golovi2 in utakmice:
+        print(f"{tim1} {golovi1} : {golovi2} {tim2}")
+
+izracunaj_tablicu([('A','B',2,1),('C','D',0 ,3),('A','C',1,1),('B','D',2,2)])
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
