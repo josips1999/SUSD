@@ -30,22 +30,25 @@ print( generiraj_raspored(['A','B','C','D']) ) # Ispis rasporeda
 
 def izracunaj_tablicu(utakmice):
     bodovi = {}
+    gol_razlika = {}
     for tim1,tim2,golovi1,golovi2 in utakmice:
-        print(f"{tim1} {golovi1} : {golovi2} {tim2}") 
         if tim1 not in bodovi:
             bodovi[tim1] = 0
+            gol_razlika[tim1] = 0
         if tim2 not in bodovi:
             bodovi[tim2] = 0
+            gol_razlika[tim2] = 0
         if golovi1 > golovi2:
             bodovi[tim1] += 3
         elif golovi1 < golovi2:
             bodovi[tim2] += 3
         elif golovi1 == golovi2:
             bodovi[tim1] += 1
-            bodovi[tim2] += 1
-            
+            bodovi[tim2] += 1    
+        gol_razlika[tim1] += golovi1 - golovi2
+        gol_razlika[tim2] += golovi2 - golovi1  
                 
-    return bodovi
+    return bodovi, gol_razlika
 
 
 
