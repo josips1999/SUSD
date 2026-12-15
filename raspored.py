@@ -28,6 +28,9 @@ def generiraj_raspored(timovi) :
         
 print( generiraj_raspored(['A','B','C','D']) ) # Ispis rasporeda
 
+def kljuc_sortiranja(red):
+    return (-red[1], -red[2]) #opadajuce
+
 def izracunaj_tablicu(utakmice):
     bodovi = {}
     gol_razlika = {}
@@ -46,9 +49,14 @@ def izracunaj_tablicu(utakmice):
             bodovi[tim1] += 1
             bodovi[tim2] += 1    
         gol_razlika[tim1] += golovi1 - golovi2
-        gol_razlika[tim2] += golovi2 - golovi1  
+        gol_razlika[tim2] += golovi2 - golovi1 
+    tablica = []
+    for tim in bodovi:
+        tablica.append((tim, bodovi[tim], gol_razlika[tim]))
+    tablica.sort(key=kljuc_sortiranja)
+
                 
-    return bodovi, gol_razlika
+    return tablica
 
 
 
