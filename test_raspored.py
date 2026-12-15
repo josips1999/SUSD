@@ -21,6 +21,20 @@ class TestRaspored(unittest.TestCase):
         self.assertIn(('B', 'D'), sve_utakmice)
         self.assertIn(('C', 'D'), sve_utakmice)
 
+    def test_pet_timova(self):
+        timovi = ['A', 'B', 'C', 'D','E']
+        raspored = generiraj_raspored(timovi)
+        self.assertEqual(len(raspored), 5)  # Očekujemo 5 kola za 5 tima
+
+        sve_utakmice = []
+        for kolo in raspored:
+            for utakmica in kolo:
+                # par poredamo abecedno, pa ('D', 'B') postane ('B', 'D')
+                sve_utakmice.append(tuple(sorted(utakmica)))
+
+        self.assertEqual(len(sve_utakmice), 10)  # Očekujemo 10 utakmica za 4 tima
+          
+
 
     def test_izracunaj_tablicu(self):
         utakmice = [('A','B',2,1),('C','D',0 ,3),('A','C',1,1),('B','D',2,2)]
@@ -28,3 +42,5 @@ class TestRaspored(unittest.TestCase):
         self.assertEqual(tablica[0][0], 'D')  # Tim D bi trebao biti prvi
         self.assertEqual(tablica[0][1], 4)    # Tim D ima 4 boda
         self.assertEqual(tablica[0][2], 3)    # Gol razlika tima D je +3
+        ocekivano = [('D', 4, 3), ('A', 4, 1), ('B', 1, -1), ('C', 1, -3)]
+        self.assertEqual(tablica, ocekivano)

@@ -21,13 +21,12 @@ def generiraj_raspored(timovi) :
         ostali_timovi = ostali_timovi[-1:] + ostali_timovi[:-1]  # Rotiramo timove
         timovi = [timovi[0]] + ostali_timovi  # Prvi tim ostaje na mjestu, ostali se rotiraju
         
+
     return raspored     
             
 
 
         
-print( generiraj_raspored(['A','B','C','D']) ) # Ispis rasporeda
-
 def kljuc_sortiranja(red):
     return (-red[1], -red[2]) #opadajuce
 
@@ -60,12 +59,10 @@ def izracunaj_tablicu(utakmice):
 
 
 
-        
-    
 
-print ( izracunaj_tablicu([('A','B',2,1),('C','D',0 ,3),('A','C',1,1),('B','D',2,2)]) )
-
-
+if __name__ == "__main__":
+    print( generiraj_raspored(['A','B','C','D']) ) # Ispis rasporeda
+    print ( izracunaj_tablicu([('A','B',2,1),('C','D',0 ,3),('A','C',1,1),('B','D',2,2)]) )
 
 
 
@@ -73,10 +70,5 @@ print ( izracunaj_tablicu([('A','B',2,1),('C','D',0 ,3),('A','C',1,1),('B','D',2
 
 
 
-
-
-
-
-    
 
     
