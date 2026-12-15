@@ -33,13 +33,17 @@ def kljuc_sortiranja(red):
 def izracunaj_tablicu(utakmice):
     bodovi = {}
     gol_razlika = {}
+    odigrane_utakmice = {}
+
     for tim1,tim2,golovi1,golovi2 in utakmice:
         if tim1 not in bodovi:
             bodovi[tim1] = 0
             gol_razlika[tim1] = 0
+            odigrane_utakmice[tim1] = 0
         if tim2 not in bodovi:
             bodovi[tim2] = 0
             gol_razlika[tim2] = 0
+            odigrane_utakmice[tim2] = 0
         if golovi1 > golovi2:
             bodovi[tim1] += 3
         elif golovi1 < golovi2:
@@ -49,9 +53,11 @@ def izracunaj_tablicu(utakmice):
             bodovi[tim2] += 1    
         gol_razlika[tim1] += golovi1 - golovi2
         gol_razlika[tim2] += golovi2 - golovi1 
+        odigrane_utakmice[tim1] += 1
+        odigrane_utakmice[tim2] += 1
     tablica = []
     for tim in bodovi:
-        tablica.append((tim, bodovi[tim], gol_razlika[tim]))
+        tablica.append((tim, bodovi[tim], gol_razlika[tim],odigrane_utakmice[tim]))
     tablica.sort(key=kljuc_sortiranja)
 
                 

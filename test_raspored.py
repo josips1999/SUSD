@@ -32,7 +32,7 @@ class TestRaspored(unittest.TestCase):
                 # par poredamo abecedno, pa ('D', 'B') postane ('B', 'D')
                 sve_utakmice.append(tuple(sorted(utakmica)))
 
-        self.assertEqual(len(sve_utakmice), 10)  # Očekujemo 10 utakmica za 4 tima
+        self.assertEqual(len(sve_utakmice), 10)  # Očekujemo 10 utakmica za 5 tima
           
 
 
@@ -42,5 +42,5 @@ class TestRaspored(unittest.TestCase):
         self.assertEqual(tablica[0][0], 'D')  # Tim D bi trebao biti prvi
         self.assertEqual(tablica[0][1], 4)    # Tim D ima 4 boda
         self.assertEqual(tablica[0][2], 3)    # Gol razlika tima D je +3
-        ocekivano = [('D', 4, 3), ('A', 4, 1), ('B', 1, -1), ('C', 1, -3)]
+        ocekivano = [('D', 4, 3, 2), ('A', 4, 1, 2), ('B', 1, -1, 2), ('C', 1, -3, 2)]
         self.assertEqual(tablica, ocekivano)
