@@ -28,7 +28,8 @@ def generiraj_raspored(timovi) :
 
         
 def kljuc_sortiranja(red):
-    return (-red[1], -red[2]) #opadajuce
+
+    return (-red[1], -red[2], red[0])  # Sortiramo po bodovima, gol razlici i imenu tima) 
 
 def izracunaj_tablicu(utakmice):
     bodovi = {}
