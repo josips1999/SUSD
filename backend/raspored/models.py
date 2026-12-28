@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 class Team(models.Model):
 
@@ -29,10 +30,17 @@ class Event(models.Model):
 
 class Match(models.Model):
     event = models.ForeignKey(Event, on_delete=models.CASCADE)
+    referee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True, 
+        blank=True,
+    )
     home_team = models.ForeignKey(Team, related_name='home_matches', on_delete=models.RESTRICT)
     away_team = models.ForeignKey(Team, related_name='away_matches', on_delete=models.RESTRICT)
     home_score = models.PositiveIntegerField(null=True, blank=True)
     away_score = models.PositiveIntegerField(null=True, blank=True)
+    status = models.CharField(max_length=20, choices=[('scheduled', 'Scheduled'),('in_progress', 'In_progress'), ('finished', 'Finished')], default='scheduled')
 
     class Meta:
         constraints = [
@@ -44,3 +52,5 @@ class Match(models.Model):
 
     def __str__(self):
         return f"{self.home_team} - {self.away_team}"
+
+
