@@ -53,4 +53,14 @@ class Match(models.Model):
     def __str__(self):
         return f"{self.home_team} - {self.away_team}"
 
+class Schedule(models.Model):
+    match = models.OneToOneField(Match, on_delete=models.CASCADE)
+    start_time = models.TimeField()
+    end_time = models.TimeField( null= True, blank=True)
 
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition = models.Q
+            )
+        ]
