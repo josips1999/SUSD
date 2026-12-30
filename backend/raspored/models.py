@@ -55,12 +55,17 @@ class Match(models.Model):
 
 class Schedule(models.Model):
     match = models.OneToOneField(Match, on_delete=models.CASCADE)
-    start_time = models.TimeField()
-    end_time = models.TimeField( null= True, blank=True)
+    start_time = models.DateTimeField()
+    end_time = models.DateTimeField( null= True, blank=True)
 
     class Meta:
         constraints = [
             models.CheckConstraint(
-                condition = models.Q
-            )
+                condition=models.Q(end_time__isnull=True) | models.Q(end_time__gt=models.F('start_time')),
+                name='chk_schedules_time',
+                violation_error_message='Kraj mora biti nakon početka.',
+            ),
         ]
+
+    def __str__(self):
+        return f"{self.match} ({self.start_time})"
