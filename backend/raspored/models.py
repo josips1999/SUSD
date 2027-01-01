@@ -63,7 +63,7 @@ class Schedule(models.Model):
             models.CheckConstraint(
                 condition=models.Q(end_time__isnull=True) | models.Q(end_time__gt=models.F('start_time')),
                 name='chk_schedules_time',
-                violation_error_message='Kraj mora biti nakon početka.',
+                violation_error_message='End must be after the start of the game.',
             ),
         ]
 
